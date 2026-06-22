@@ -1,0 +1,11 @@
+BookID,Title,Genre,Revenue
+8,Sci-Fi Tales,Sci-Fi,315.0
+10,Creative SQL,Technology,308.0
+5,Mountains & Lakes,Travel,216.0
+1,Python Ð´Ð»Ñ Ð¿Ð¾Ñ‡Ð°Ñ‚ÐºÑ–Ð²Ñ†Ñ–Ð²,ÐÐ°Ð²Ñ‡Ð°Ð»ÑŒÐ½Ð°,149.7
+4,Story Craft,Fiction,149.5
+6,AI for Editors,Technology,138.0
+2,SQL Ð½Ð° Ð¿Ñ€Ð°ÐºÑ‚Ð¸Ñ†Ñ–,ÐÐ°Ð²Ñ‡Ð°Ð»ÑŒÐ½Ð°,118.0
+7,Clean Data,Non-Fiction,64.0
+9,Business Blue,Business,57.8
+3,Data Analytics 101,ÐÐ°Ð²Ñ‡Ð°Ð»ÑŒÐ½Ð°,39.5
