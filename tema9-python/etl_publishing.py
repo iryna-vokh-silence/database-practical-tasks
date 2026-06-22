@@ -18,16 +18,42 @@ conn = mysql.connector.connect(
     port=3307,
     user='root',
     password='root123',
-    database='publishing'
+    database='publishing',
+    charset='utf8mb4',
+    use_unicode=True
 )
+cursor = conn.cursor()
+cursor.execute("SET NAMES utf8mb4")
+cursor.execute("SET CHARACTER SET utf8mb4")
+cursor.close()
 print("✅ Підключення до MySQL успішне")
+
+# ─── Фікс подвійного кодування latin-1/utf-8 ─────────────────────────────
+def fix_enc(val):
+    if not isinstance(val, str):
+        return val
+    # MySQL connector mixed-decodes UTF-8 bytes: U+0080-U+00FF via latin-1,
+    # but some C1 bytes (e.g. 0x96→'–') via cp1252. Reconstruct original bytes.
+    try:
+        raw = b''.join(
+            c.encode('cp1252') if ord(c) > 0xFF else bytes([ord(c)])
+            for c in val
+        )
+        return raw.decode('utf-8')
+    except Exception:
+        return val
+
+def fix_df(df):
+    for col in df.select_dtypes(include='object').columns:
+        df[col] = df[col].apply(fix_enc)
+    return df
 
 # ─── 2. Імпорт таблиць у DataFrame ────────────────────────────────────────
 dfs = {}
 for table in ['Authors', 'Books', 'Employees', 'Contracts',
               'Orders', 'OrderItem', 'AuthorBook', 'EmployeeBook']:
     key = table.lower()
-    dfs[key] = pd.read_sql(f"SELECT * FROM `{table}`", conn)
+    dfs[key] = fix_df(pd.read_sql(f"SELECT * FROM `{table}`", conn))
     print(f"  {table}: {len(dfs[key])} рядків, {list(dfs[key].columns)}")
 
 # ─── 3. Очищення та перевірка ──────────────────────────────────────────────
