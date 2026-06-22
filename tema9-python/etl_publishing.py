@@ -79,8 +79,10 @@ book_rev.to_csv(os.path.join(OUT, 'sales_report.csv'), index=False)
 print("\n💾 sales_report.csv збережено")
 
 # ─── 6. Графіки ───────────────────────────────────────────────────────────
-plt.rcParams['font.family'] = 'DejaVu Sans'
-sns.set_theme(style='whitegrid', palette='muted', font='DejaVu Sans')
+import matplotlib.font_manager as _fm
+_fm.fontManager.addfont('/Library/Fonts/Arial Unicode.ttf')
+plt.rcParams['font.family'] = 'Arial Unicode MS'
+sns.set_theme(style='whitegrid', palette='muted', font='Arial Unicode MS')
 BLUE   = '#2563EB'
 COLORS = ['#2563EB','#7C3AED','#059669','#DC2626','#D97706','#0891B2']
 
